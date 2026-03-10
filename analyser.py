@@ -193,34 +193,3 @@ def analyze_logs(source_dir: str, level_filter: str) -> Dict[str, Any]:
     
     return resultats
 
-
-def main():
-    """
-    Point d'entrée principal pour l'exécution standalone du module 1.
-    Gère les erreurs et affiche les résultats dans la console.
-    """
-    try:
-        args = parse_arguments()
-        
-        # Lancement de l'analyse
-        resultats = analyze_logs(args.source, args.niveau)
-        
-        # Affichage simplifié pour vérification (le JSON sera généré par le Module 2)
-        print("--- Analyse Terminée ---")
-        print(f"Système : {resultats['metadata']['os']}")
-        print(f"Utilisateur : {resultats['metadata']['utilisateur']}")
-        print(f"Fichiers traités : {len(resultats['fichiers_traites'])}")
-        print(f"Lignes analysées (filtrées) : {resultats['statistiques']['total_lignes']}")
-        print(f"Détail par niveau : {resultats['statistiques']['par_niveau']}")
-        print(f"Top 5 Erreurs : {resultats['statistiques']['top5_erreurs']}")
-        
-    except FileNotFoundError as e:
-        print(f"Erreur Fatale : {e}")
-        exit(1)
-    except Exception as e:
-        print(f"Erreur Inattendue : {e}")
-        exit(1)
-
-
-if __name__ == "__main__":
-    main()
