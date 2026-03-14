@@ -19,23 +19,27 @@ def archiver(log_file_tab, destination):
         log_file_tab: liste des chemins de fichier de log
         destination: chemin destination pour l'archive 
     """
-    archive_name = "backup_" + datetime.now().strftime("%Y-%m-%d")
-    temp_archive = SCRIPT_DIR / f"{archive_name}.tar.gz"
-   
-    abs_destination = Path(destination).resolve() if Path(destination).is_absolute() else SCRIPT_DIR / destination
-    abs_destination.mkdir(parents=True, exist_ok=True)
-    
-    with tarfile.open(temp_archive, "w:gz") as tar:
-        for file in log_file_tab:
-            abs_file = Path(file).resolve() if Path(file).is_absolute() else SCRIPT_DIR / file
-            tar.add(abs_file, arcname=Path(file).name)
-    
-    final_path = abs_destination / f"{archive_name}.tar.gz"
-    shutil.move(str(temp_archive), str(final_path))
-    
-    print(f"Archive déplacée vers: {final_path}")
+    try:
+        archive_name = "backup_" + datetime.now().strftime("%Y-%m-%d")
+        temp_archive = SCRIPT_DIR / f"{archive_name}.tar.gz"
 
+        abs_destination = Path(destination).resolve() if Path(destination).is_absolute() else SCRIPT_DIR / destination
+        abs_destination.mkdir(parents=True, exist_ok=True)
+        
+        with tarfile.open(temp_archive, "w:gz") as tar:
+            for file in log_file_tab:
+                abs_file = Path(file).resolve() if Path(file).is_absolute() else SCRIPT_DIR / file
+                tar.add(abs_file, arcname=Path(file).name)
+        
+        final_path = abs_destination / f"{archive_name}.tar.gz"
+        shutil.move(str(temp_archive), str(final_path))
+        
+        print(f"Archive déplacée vers: {final_path}")
 
+    except PermissionError as e:
+        print(f"Erreur : Permission refusée pour lire le fichier {e.filename} ")
+    except Exception as e:
+        print(f"Une erreur est survenue: {e}")
 
 def cleanUp(N: int = 30):
     """
@@ -43,14 +47,19 @@ def cleanUp(N: int = 30):
         Args:
             N (int): l'âge des fichiers à supprimer exprimer en jours, défaut 30
     """
-    rapport_dir = path.join(SCRIPT_DIR, 'rapports')
-    dir_content = Path(rapport_dir)
-    
-    for file in dir_content.rglob("*.json"):
-        mtime = path.getmtime(file)
-        created_at = datetime.fromtimestamp(mtime)
-        age = (datetime.now() - created_at).days
-        if N <= age:
-            unlink(file)
-            print(f'Fichier `{file}` supprimé')
-    
+    try:
+        rapport_dir = path.join(SCRIPT_DIR, 'rapports')
+        dir_content = Path(rapport_dir)
+        
+        for file in dir_content.rglob("*.json"):
+            mtime = path.getmtime(file)
+            created_at = datetime.fromtimestamp(mtime)
+            age = (datetime.now() - created_at).days
+            if N <= age:
+                try:
+                    unlink(file)
+                    print(f'Fichier `{file}` supprimé')
+                except PermissionError as e:
+                    print(f"Erreur : Permission refusée pour lire le fichier {e.filename} ")
+    except Exception as e:
+        print(f"Une erreur est survenue: {e}")

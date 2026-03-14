@@ -16,7 +16,8 @@ import os
 import platform
 from collections import Counter
 from typing import Dict, List, Any, Optional
-
+import sys
+from datetime import datetime
 
 def parse_arguments() -> argparse.Namespace:
     """
@@ -43,6 +44,21 @@ def parse_arguments() -> argparse.Namespace:
         choices=['ERROR', 'WARN', 'INFO', 'ALL'],
         default='ALL',
         help='Niveau de filtrage parmi ERROR, WARN, INFO, ALL (défaut : ALL).'
+    )
+    
+    parser.add_argument(
+        '--dest',
+        type=str,
+        required=True,
+        help='Dossier de destination de stockage des fichiers archivés (obligatoire)'
+    )
+    
+    parser.add_argument(
+        '--retention',
+        type=int,
+        required=False,
+        default=30,
+        help='Nombre de jours maximal que doit avoir les fichiers avant la suppression(défaut : 30 jours). '
     )
     
     return parser.parse_args()
@@ -132,7 +148,7 @@ def analyze_logs(source_dir: str, level_filter: str) -> Dict[str, Any]:
     log_files = glob.glob(log_pattern)
     
     if not log_files:
-        print(f"Avertissement : Aucun fichier .log trouvé dans {source_path}")
+        sys.exit(f"Avertissement : Aucun fichier .log trouvé dans {source_path}")
     
     # Initialisation des compteurs
     total_lines = 0
@@ -142,6 +158,7 @@ def analyze_logs(source_dir: str, level_filter: str) -> Dict[str, Any]:
     
     # Récupération des métadonnées système
     metadata = get_system_metadata()
+    metadata["date"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     metadata['source'] = source_path
     
     # Parcours de chaque fichier log
@@ -192,4 +209,3 @@ def analyze_logs(source_dir: str, level_filter: str) -> Dict[str, Any]:
     }
     
     return resultats
-
