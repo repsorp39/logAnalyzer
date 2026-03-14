@@ -3,6 +3,8 @@ import tarfile
 import shutil
 from datetime import datetime
 from pathlib import Path
+from os import path, unlink
+
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 
@@ -33,17 +35,13 @@ def archiver(log_file_tab, destination):
 
 
 
-from pathlib import Path
-from os import path, unlink
-from datetime import datetime
-
-'''
-Cette fonction supprime les rapports JSON vieux de plus de N jours
-Args:
-    N (int): l'âge des fichiers à supprimer exprimer en jours, défaut 30
-'''
 def cleanUp(N: int = 30):
-    rapport_dir = path.join(Path(__file__).parent.resolve(), 'rapports')
+    """
+        Cette fonction supprime les rapports JSON vieux de plus de N jours
+        Args:
+            N (int): l'âge des fichiers à supprimer exprimer en jours, défaut 30
+    """
+    rapport_dir = path.join(SCRIPT_DIR, 'rapports')
     dir_content = Path(rapport_dir)
     
     for file in dir_content.rglob("*.json"):
