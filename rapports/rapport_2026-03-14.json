@@ -1,0 +1,26 @@
+{
+    "metadata": {
+        "date": "2026-03-14 17:54:47",
+        "utilisateur": "JeanDupont",
+        "os": "Windows 11",
+        "source": "C:\\Users\\Projets\\logs_folder"
+    },
+    "statistiques": {
+        "total_lignes": 177,
+        "par_niveau": {
+            "ERROR": 42,
+            "WARN": 15,
+            "INFO": 120
+        },
+        "top5_erreurs": [
+            "ConnectionTimeout: Server 10.0.0.1",
+            "PermissionDenied: /var/log/auth.log",
+            "..."
+        ]
+    },
+    "fichiers_traites": [
+        "access.log",
+        "error.log",
+        "system.log"
+    ]
+}
