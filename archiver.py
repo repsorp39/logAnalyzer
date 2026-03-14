@@ -53,6 +53,8 @@ def cleanUp(N: int = 30):
         
         for file in dir_content.rglob("*.json"):
             mtime = path.getmtime(file)
+            
+            # datetime.fromtimestamp convert timestamps to human readable date
             created_at = datetime.fromtimestamp(mtime)
             age = (datetime.now() - created_at).days
             if N <= age:
