@@ -46,7 +46,11 @@ def archiver(log_file_tab, destination):
         shutil.move(str(temp_archive), str(final_path))
         
         print(f"Archive déplacée vers: {final_path}")
-
+        
+        # remove already treated log file
+        for f in log_file_tab:
+            unlink(f)
+                
     except PermissionError as e:
         print(f"Erreur : Permission refusée pour lire le fichier {e.filename} ")
     except Exception as e:
@@ -97,4 +101,3 @@ def get_free_space(path):
         return int(available_kb)  
             
     return None
-get_free_space(".")

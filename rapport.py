@@ -28,11 +28,15 @@ def gen_rapport(analyser_info):
     """
     
     SCRIPT_DIR = Path(__file__).resolve().parent
+    RAPPORD_DIR = path.join(SCRIPT_DIR, 'rapports')
+    
+    Path(RAPPORD_DIR).mkdir(parents=True, exist_ok=True)
+    
     rapport_file_name = "rapport_" + datetime.now().strftime("%Y-%m-%d") + ".json"
 
     # On utilise ensure_ascii=False pour conserver les caractères accentués (UTF-8)
     rapport_content = json.dumps(analyser_info, indent=4, ensure_ascii=False)
-    rapport_file_dest = path.join(SCRIPT_DIR, 'rapports', rapport_file_name)
+    rapport_file_dest = path.join(RAPPORD_DIR, rapport_file_name)
   
     # On précise l'encodage utf-8 pour l'écriture des caractères spéciaux
     with open(rapport_file_dest, 'w+', encoding='utf-8') as f:

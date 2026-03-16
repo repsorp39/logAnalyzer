@@ -1,0 +1,20 @@
+{
+    "metadata": {
+        "os": "Linux",
+        "utilisateur": "prosper",
+        "date": "2026-03-16 21:37:52",
+        "source": "/home/prosper/Développement Web/Training/ESGIS/L3/Programmation Sys:shell-python/LogAnalyzer"
+    },
+    "statistiques": {
+        "total_lignes": 7,
+        "par_niveau": {
+            "ERROR": 0,
+            "WARN": 7,
+            "INFO": 0
+        },
+        "top5_erreurs": []
+    },
+    "fichiers_traites": [
+        "/home/prosper/Développement Web/Training/ESGIS/L3/Programmation Sys:shell-python/LogAnalyzer/app2.log"
+    ]
+}
