@@ -2,19 +2,21 @@
     "metadata": {
         "os": "Linux",
         "utilisateur": "prosper",
-        "date": "2026-03-16 21:37:52",
-        "source": "/home/prosper/Développement Web/Training/ESGIS/L3/Programmation Sys:shell-python/LogAnalyzer"
+        "date": "2026-03-16 21:41:59",
+        "source": "/home/prosper/Développement Web/Training/ESGIS/L3/Programmation Sys:shell-python/LogAnalyzer/logs_test"
     },
     "statistiques": {
-        "total_lignes": 7,
+        "total_lignes": 22,
         "par_niveau": {
             "ERROR": 0,
-            "WARN": 7,
+            "WARN": 22,
             "INFO": 0
         },
         "top5_erreurs": []
     },
     "fichiers_traites": [
-        "/home/prosper/Développement Web/Training/ESGIS/L3/Programmation Sys:shell-python/LogAnalyzer/app2.log"
+        "/home/prosper/Développement Web/Training/ESGIS/L3/Programmation Sys:shell-python/LogAnalyzer/logs_test/app2.log",
+        "/home/prosper/Développement Web/Training/ESGIS/L3/Programmation Sys:shell-python/LogAnalyzer/logs_test/app3.log",
+        "/home/prosper/Développement Web/Training/ESGIS/L3/Programmation Sys:shell-python/LogAnalyzer/logs_test/app1.log"
     ]
 }
