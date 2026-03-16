@@ -20,7 +20,8 @@ def main():
     Foncion principale orchestrant l'exécution complète du pipeline d'analyse. 
     Il gère aussi les erreurs étapes avec des blocs try/except pour garantir la robustese
     """
-    # Étape 1 : Récupération des arguments via l'analyseur
+
+    # Etape 1 : Récupération des arguments via l'analyseur
     try:
 
         # Appel de la fonction pour parser les arguments
@@ -35,6 +36,43 @@ def main():
         # Arrêt système avec le code d'erreur 1 conformément aux exigences
         sys.exit(1)
     
+    # Etape 2 : Construction des chemins de manière absolue
+    try:
+        # Récupération du chemin absolu du dossier contenant le script actuel (__file__)
+        dossier_script = os.path.dirname(os.path.abspath(__file__))
+        
+        # Construction du chemin absolu vers le dossier source
+        chemin_source = os.path.abspath(os.path.join(dossier_script, args.source))
+        
+        # Construction du chemin absolu vers la destination de l'archive
+        chemin_dest = os.path.abspath(os.path.join(dossier_script, args.dest))
+
+    except Exception as e:
+
+        # Capture de toute anomalie liée à la manipulation des chemins
+        print(f"Erreur fatale lors de la construction des chemins : {e}")
+        sys.exit(1)
+
+    # Etape 3 : Analyse des logs
+    try:
+        # Exécution du processus d'analyse en filtrant selon le niveau spécifié
+        resultats_analyse = analyser.analyze_logs(chemin_source, args.niveau)
+        
+        # Vérification qu'au moins un fichier a pu être traité et analysé
+        fichiers_traites = resultats_analyse.get('fichiers_traites')
+
+        if not fichiers_traites:
+            # S'il n'y a aucun fichier, on quitte le programme proprement mais sans erreur
+            print("Aucune analyse réalisée : aucun fichier traité. Arrêt du processus.")
+            sys.exit(0)
+
+    except Exception as e:
+        
+        # Gestion d'un plantage survenant lors de la lecture ou de l'analyse
+        print(f"Erreur fatale lors de l'analyse des logs : {e}")
+        sys.exit(1)
+
     if __name__ == "__main__":
         # Démarrage de l'orchestrateur
         main()
+
