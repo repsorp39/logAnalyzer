@@ -57,12 +57,12 @@ Analyser automatiquement les fichiers de logs (.log), extraire des statistiques 
 
 **Filtrer uniquement les erreurs critiques :**
 ```bash
-python3 main.py --source ./logs_test --dest ./backups --niveau ERROR
+./main.py --source ./logs_test --dest ./backups --niveau ERROR
 ```
 
 **Analyser les logs avec une rétention de 7 jours :**
 ```bash
-python3 main.py --source ./logs_test --dest ./backups --retention 7
+./main.py --source ./logs_test --dest ./backups --retention 7
 ```
 
 ---
