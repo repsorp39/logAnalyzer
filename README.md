@@ -189,8 +189,8 @@ Le dossier `logs_test/` contient 3 fichiers de logs simulant des logs applicatif
 
 | Membre           | Responsabilité                                    |
 |------------------|---------------------------------------------------|
-| ISSOUMA Naffisath | Module 1 (analyser.py) + Tests                    |
-| ODJO Immaculée | Module 2 (rapport.py) + Documentation             |
+| ISSOUMA Naffisath | Module 1 (analyser.py)                |
+| ODJO Immaculée | Module 2 (rapport.py)           |
 | KEKE Karmel | Module 3 (archiver.py)          |
 | HOUESSOU Euloge | Module 4 (main.py) +              |
 | AZA O. Prosper | Tests d'intégration + README  + Intégration Cron             |
