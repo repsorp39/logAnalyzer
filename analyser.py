@@ -24,7 +24,7 @@ def parse_arguments() -> argparse.Namespace:
     Configure et parse les arguments en ligne de commande.
 
     Returns:
-        argparse.Namespace: Objet contenant les arguments parsed (--source, --niveau).
+        argparse.Namespace: Objet contenant les arguments parsed (--source, --niveau, --dest, --retention).
     """
     parser = argparse.ArgumentParser(
         description="LogAnalyzer Pro - Module d'Ingestion et d'Analyse",

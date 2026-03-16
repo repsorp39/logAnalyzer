@@ -6,6 +6,8 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 from os import path, unlink
+import platform
+import subprocess
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -25,6 +27,15 @@ def archiver(log_file_tab, destination):
 
         abs_destination = Path(destination).resolve() if Path(destination).is_absolute() else SCRIPT_DIR / destination
         abs_destination.mkdir(parents=True, exist_ok=True)
+        
+        # Vérifier l'espace disponible
+        free_space = get_free_space(abs_destination)
+        
+        # Supposons qu'on ait un seuil de 1GB
+        FREE_SPACE_THRESHOLD = 1 * 1024 * 1024
+        
+        if free_space <= FREE_SPACE_THRESHOLD:
+            raise Exception("Espace disk insuffisant")
         
         with tarfile.open(temp_archive, "w:gz") as tar:
             for file in log_file_tab:
@@ -65,3 +76,25 @@ def cleanUp(N: int = 30):
                     print(f"Erreur : Permission refusée pour lire le fichier {e.filename} ")
     except Exception as e:
         print(f"Une erreur est survenue: {e}")
+        
+def get_free_space(path):
+    """
+        Cette fonction permet de récupérer l'espace disponible pour un chemin donné
+        Args:
+            path (str) : chemin du dossier dont on veut vérifier l'espace
+    """
+
+    os_name = platform.system()
+    if(os_name == "Linux"):
+        cmd = ["df", "-P", path]
+        output = subprocess.check_output(cmd).decode("utf-8")
+        lines = output.strip().split("\n")
+        header, data = lines[0], lines[1]
+        parts = data.split()
+        available_kb = parts[3] 
+        
+        print(f"Available space on {path}: {available_kb} KB")
+        return int(available_kb)  
+            
+    return None
+get_free_space(".")

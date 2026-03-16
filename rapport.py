@@ -1,3 +1,11 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+Module 2 : — Génération du Rapport JSON (rapport.py)
+
+"""
+
 from pathlib import Path
 from os import path
 from datetime import datetime
