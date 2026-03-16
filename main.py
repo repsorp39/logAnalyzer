@@ -67,10 +67,54 @@ def main():
             sys.exit(0)
 
     except Exception as e:
-        
+
         # Gestion d'un plantage survenant lors de la lecture ou de l'analyse
         print(f"Erreur fatale lors de l'analyse des logs : {e}")
         sys.exit(1)
+
+    # Etape 4: Génération du rapport formaté en JSON
+    print("Génération du rapport d'analyse en cours...")
+    try:
+
+        # Lancement de la sauvegarde des résultats dans le dossier 'rapports'
+        rapport.gen_rapport(resultats_analyse)
+
+    except Exception as e:
+
+        # Interception d'un éventuel blocage lors de l'écriture sur le disque
+        print(f"Erreur fatale lors de la création du rapport JSON : {e}")
+        sys.exit(1)
+
+    # Etape 5: Archivage des fichiers que nous venons tout de suite de traiter
+    print("Compression et archivage des logs...")
+
+    try:
+
+        # Appel de l'archiveur avec la liste explicite des fichiers à compresser
+        archiver.archiver(fichiers_traites, chemin_dest)
+
+    except Exception as e:
+
+        # Contrôle des problèmes de permission ou d'espace lors de la création du tar.gz
+        print(f"Erreur fatale lors de l'archivage des logs : {e}")
+        sys.exit(1)
+
+    # Etape 6: Nettoyage des anciens rapports conformément à la politique de rétention
+    print(f"Nettoyage des rapports archivés depuis plus de {args.retention} jours...")
+
+    try:
+
+        # La fonction va scruter et supprimer les JSON dont l'âge dépasse X jours
+        archiver.cleanUp(args.retention)
+
+    except Exception as e:
+        
+        # Traitement d'erreur au cas où l'on ne puisse pas supprimer les fichiers
+        print(f"Erreur fatale lors du nettoyage des anciens rapports : {e}")
+        sys.exit(1)
+
+    # Fin nominale du programme, toutes les étapes se sont déroulées correctement
+    print("Le processus LogAnalyzer Pro est terminé avec succès.")
 
     if __name__ == "__main__":
         # Démarrage de l'orchestrateur
