@@ -116,7 +116,8 @@ def main():
     # Fin du programme, toutes les étapes se sont déroulées correctement bien sûr. HE
     print("Le processus LogAnalyzer Pro est terminé avec succès.")
 
-    if __name__ == "__main__":
-        # Démarrage de l'orchestrateur
-        main()
+
+if __name__ == "__main__":
+    # Démarrage de l'orchestrateur
+    main()
 
