@@ -54,6 +54,7 @@ def main():
         sys.exit(1)
 
     # Etape 3 : Analyse des logs
+    print(f"Début de l'analyse des logs dans le dossier : {chemin_source}")
     try:
         # Exécution du processus d'analyse en filtrant selon le niveau spécifié
         resultats_analyse = analyser.analyze_logs(chemin_source, args.niveau)
@@ -101,19 +102,18 @@ def main():
 
     # Etape 6: Nettoyage des anciens rapports conformément à la politique de rétention
     print(f"Nettoyage des rapports archivés depuis plus de {args.retention} jours...")
-
     try:
 
         # La fonction va scruter et supprimer les JSON dont l'âge dépasse X jours
         archiver.cleanUp(args.retention)
 
     except Exception as e:
-        
+
         # Traitement d'erreur au cas où l'on ne puisse pas supprimer les fichiers
         print(f"Erreur fatale lors du nettoyage des anciens rapports : {e}")
         sys.exit(1)
 
-    # Fin nominale du programme, toutes les étapes se sont déroulées correctement
+    # Fin du programme, toutes les étapes se sont déroulées correctement bien sûr. HE
     print("Le processus LogAnalyzer Pro est terminé avec succès.")
 
     if __name__ == "__main__":
