@@ -1,0 +1,27 @@
+{
+    "metadata": {
+        "date": "2026-03-17 12:09:38",
+        "utilisateur": "IMMACULEE",
+        "os": "Windows",
+        "source": "/logs_test"
+    },
+    "statistiques": {
+        "total_lignes": 100,
+        "par_niveau": {
+            "ERROR": 10,
+            "WARN": 20,
+            "INFO": 70
+        },
+        "top5_erreurs": [
+            "Erreur connexion",
+            "Timeout",
+            "Accès refusé",
+            "Fichier manquant",
+            "Erreur inconnue"
+        ]
+    },
+    "fichiers_traites": [
+        "app1.log",
+        "app2.log"
+    ]
+}
